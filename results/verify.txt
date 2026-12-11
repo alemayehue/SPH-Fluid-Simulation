@@ -1,0 +1,7 @@
+[PASS] density vs. all-pairs CPU sum (N=4096): max relative difference 4.14e-07
+[PASS] sorted vs. unsorted (N=65536, cell-order threads): max density difference 0, max force difference 0
+[PASS] sorted vs. unsorted (N=65536, particle-order threads): max density difference 0, max force difference 0
+[INFO] mean distance moved in 100 steps: 0.0034 of a cell width
+[PASS] no NaN/Inf after 100 steps (N=65536, unsorted): 0 bad values
+[PASS] no NaN/Inf after 100 steps (N=65536, sorted): 0 bad values
+VERIFY: PASS

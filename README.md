@@ -47,7 +47,9 @@ Needs an NVIDIA GPU, CUDA 12.8 or newer, Visual Studio 2022 C++ tools, and Pytho
 .\sph_bench.exe --verify               correctness checks (must say VERIFY: PASS)
 python scripts/run_experiments.py      timing sweep  -> results/timings.csv
 python scripts/run_ncu.py              cache counters -> results/ncu_summary.csv
+python scripts/run_ncu.py --warm       same, caches not cleared first (a cross-check)
 python scripts/make_plots.py           figures/*.png and results/summary_*.csv
+python scripts/build_docs.py           report and slide PDFs (needs: pip install markdown)
 ```
 
 `run_ncu.py` needs access to GPU performance counters: NVIDIA Control Panel > Desktop > Enable

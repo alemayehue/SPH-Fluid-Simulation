@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Memory Order and GPU Cache Behavior</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Calibri, Arial, sans-serif; color: #191919; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  section { width: 1280px; height: 720px; padding: 48px 64px; position: relative; overflow: hidden; break-after: page; background: #fff; }
+  section:last-child { break-after: auto; }
+  h1 { font-size: 42px; margin: 0 0 28px; line-height: 1.15; }
+  p, li { font-size: 26px; line-height: 1.4; margin: 0 0 14px; }
+  ul { margin: 0; padding-left: 28px; }
+  .dark { background: #14233f; color: #fff; }
+  .dark .soft { color: #b9c9e6; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+  .cols img { width: 100%; }
+  .big { font-size: 76px; font-weight: bold; line-height: 1; margin: 0 0 6px; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+  .sorted { color: #1b64be; } .unsorted { color: #b84a0e; }
+  .take { font-size: 28px; font-weight: bold; margin-top: 18px; }
+  .num { position: absolute; right: 40px; bottom: 24px; font-size: 16px; color: #777; }
+  table { border-collapse: collapse; font-size: 25px; width: 100%; }
+  td, th { text-align: left; padding: 13px 16px 13px 0; border-bottom: 1px solid #ddd; vertical-align: top; }
+  svg text { font-family: Calibri, Arial, sans-serif; }
+</style>
+</head>
+<body>
+
+<section class="dark" style="padding-top:220px">
+  <h1 style="font-size:60px">Memory Order and GPU Cache Behavior<br>in a Particle Simulation</h1>
+  <p class="soft" style="font-size:30px">Elias Alemayehu · CSEN 180 · December 2026</p>
+</section>
+
+<section>
+  <h1>GPUs often wait on memory, not on math</h1>
+  <div class="cols">
+    <div>
+      <p>In a particle fluid, each particle reads about <b>40 neighbors</b> every step.</p>
+      <p>Near in <b>space</b> does not mean near in <b>memory</b>. Scattered reads miss the caches and go to DRAM.</p>
+      <p class="take">Does putting neighbors next to each other in memory make the program faster?</p>
+    </div>
+    <svg viewBox="0 0 520 400" width="520" height="400">
+      <g fill="#e8effa" stroke="#14233f" stroke-width="2">
+        <rect x="195" y="10" width="130" height="70" rx="6"/>
+        <rect x="145" y="110" width="230" height="70" rx="6"/>
+        <rect x="80" y="210" width="360" height="70" rx="6"/>
+        <rect x="10" y="310" width="500" height="80" rx="6"/>
+      </g>
+      <g font-size="24" text-anchor="middle" fill="#191919">
+        <text x="260" y="53">Registers</text><text x="260" y="153">L1 cache</text>
+        <text x="260" y="253">L2 cache: 24 MiB, shared</text><text x="260" y="358">DRAM: 8 GB, slowest</text>
+      </g>
+    </svg>
+  </div>
+  <div class="num">2</div>
+</section>
+
+<section>
+  <h1>Three hypotheses, tested from 16K to 4M particles</h1>
+  <table>
+    <tr><th style="width:150px">H1</th><td>Sorting particles by location raises cache hit rates, cuts DRAM reads, and speeds up the kernels</td></tr>
+    <tr><th>H2</th><td>The benefit grows once the data no longer fits in L2</td></tr>
+    <tr><th>H3</th><td>Sorting has a cost, so it must save more time than it takes</td></tr>
+    <tr><th>Setup</th><td>RTX 5060, CUDA 12.9. Two main kernels: density and force. 3 runs of 20 timed steps per setting, medians reported</td></tr>
+    <tr><th>Checked</th><td>Both modes give identical physics, and density matches a simple CPU version</td></tr>
+  </table>
+  <div class="num">3</div>
+</section>
+
+<section>
+  <h1>Same math, same neighbors, different place in memory</h1>
+  <svg viewBox="0 0 1150 500" width="1150" height="500">
+    <defs>
+      <marker id="a" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#555"/></marker>
+    </defs>
+    <text x="0" y="28" font-size="28" font-weight="bold" fill="#b84a0e">Unsorted: neighbors are scattered</text>
+    <text x="0" y="262" font-size="28" font-weight="bold" fill="#1b64be">Sorted: neighbors are side by side</text>
+    <!-- memory rows: 20 cells, 46 px apart, starting at x=180 -->
+    <g id="rows"></g>
+    <g font-size="22" fill="#191919">
+      <text x="0" y="90">This particle</text><text x="0" y="190">Memory</text>
+      <text x="0" y="324">This particle</text><text x="0" y="424">Memory</text>
+      <text x="0" y="488" font-size="24">Colored squares are one particle's neighbors. Memory loads in chunks, so side-by-side neighbors arrive together.</text>
+    </g>
+  </svg>
+  <script>
+    // Draw the two memory rows. Neighbors are the same six particles in both.
+    const NS = "http://www.w3.org/2000/svg", g = document.getElementById("rows");
+    function add(tag, attrs) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); g.appendChild(e); }
+    function row(yTop, neighbors, color) {
+      add("circle", { cx: 640, cy: yTop, r: 16, fill: "#14233f" });
+      for (let i = 0; i < 20; i++)
+        add("rect", { x: 180 + i * 46, y: yTop + 82, width: 42, height: 42, rx: 4, fill: neighbors.includes(i) ? color : "#e4e4e4" });
+      for (const i of neighbors)
+        add("line", { x1: 640, y1: yTop + 18, x2: 201 + i * 46, y2: yTop + 76, stroke: "#555", "stroke-width": 2, "marker-end": "url(#a)" });
+    }
+    row(82, [1, 4, 8, 11, 15, 18], "#f47230");
+    row(316, [7, 8, 9, 10, 11, 12], "#257de0");
+  </script>
+  <div class="num">4</div>
+</section>
+
+<section>
+  <h1>Sorting is 1.5 to 2 times faster at every size</h1>
+  <div class="cols" style="gap:24px">
+    <img src="../figures/fig1_time_per_particle.png" alt="Time per particle by number of particles">
+    <img src="../figures/fig2_speedup.png" alt="Speedup by number of particles">
+  </div>
+  <p class="take">The gap widens at 4 million particles, but not right at the L2 size as I predicted.</p>
+  <div class="num">5</div>
+</section>
+
+<section>
+  <h1>Why: far more L1 hits, 9 times less DRAM traffic</h1>
+  <div class="cols" style="gap:24px">
+    <img src="../figures/fig3b_l1_hit_rate.png" alt="L1 hit rate">
+    <img src="../figures/fig4_dram_per_particle.png" alt="DRAM bytes read per particle">
+  </div>
+  <ul style="margin-top:18px">
+    <li>L1 helps at <b>every</b> size, so sorting pays off even when all the data fits in L2</li>
+    <li>DRAM traffic explodes only when unsorted data is much larger than L2</li>
+  </ul>
+  <div class="num">6</div>
+</section>
+
+<section>
+  <h1>Sorting costs 0.7 ms and saves 16 ms</h1>
+  <div class="cols" style="gap:24px">
+    <img src="../figures/fig5_step_breakdown.png" alt="Step time breakdown at 4M particles">
+    <img src="../figures/fig6_sort_every.png" alt="Total time by reorder frequency">
+  </div>
+  <p class="take">Cheap enough to do every step. Doing it less often did not help.</p>
+  <div class="num">7</div>
+</section>
+
+<section>
+  <h1>Thread order matters even more: up to 50 times slower</h1>
+  <div class="cols" style="grid-template-columns: 1.25fr 1fr">
+    <img src="../figures/fig7_thread_order.png" alt="Effect of random thread order">
+    <div>
+      <p>If threads <b>also</b> work in random order, they need data from the whole box at once.</p>
+      <p>This curve does jump where the data outgrows L2.</p>
+      <p>Likely reason: what must fit in the cache is the <b>working set</b>, not the whole data set.</p>
+    </div>
+  </div>
+  <div class="num">8</div>
+</section>
+
+<section>
+  <h1>Connections to the course, and limits</h1>
+  <table>
+    <tr><th style="width:330px">Locality (FFS)</th><td>Cylinder groups keep related data together, and so does sorting particles</td></tr>
+    <tr><th>Working set (LRU)</th><td>Performance falls off a cliff when the active data outgrows the cache</td></tr>
+    <tr><th>The interface hides it</th><td>One line of code differs, the results match, and DRAM reads differ 9 times</td></tr>
+    <tr><th>Cost of reorganizing (LFS)</th><td>Like the cleaner, moving data now must pay for itself later</td></tr>
+    <tr><th>Limits</th><td>One GPU, unlocked clocks, and a simple fluid whose particles barely move</td></tr>
+  </table>
+  <div class="num">9</div>
+</section>
+
+<section class="dark">
+  <h1 style="margin-top:40px;font-size:50px">Where data sits can matter as much as what you compute</h1>
+  <div class="stats" style="margin:56px 0 50px">
+    <div><p class="big">1.5–2×</p><p class="soft">faster kernels with identical results</p></div>
+    <div><p class="big">33→81%</p><p class="soft">L1 hit rate, force kernel, 4M particles</p></div>
+    <div><p class="big">9×</p><p class="soft">less read from DRAM, 4M particles</p></div>
+  </div>
+  <p><b>H1</b> supported, except L2 hit rate at small sizes &nbsp;·&nbsp; <b>H2</b> partly supported &nbsp;·&nbsp; <b>H3</b> supported</p>
+</section>
+
+</body>
+</html>

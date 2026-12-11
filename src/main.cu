@@ -190,7 +190,17 @@ static bool check_stable(bool sorted) {
     o.sorted = sorted;
     StepTimer timer;
     Simulation sim(n, o.seed);
+    std::vector<float4> start = copy_to_host(sim.particles.pos, n);
     for (int s = 0; s < steps; s++) sim.step(o, timer);
+    if (!sorted) {  // unsorted mode keeps particles in place in memory, so start[i] and end[i] match up
+        std::vector<float4> end = copy_to_host(sim.particles.pos, n);
+        double total = 0.0;
+        for (int i = 0; i < n; i++) {
+            double dx = end[i].x - start[i].x, dy = end[i].y - start[i].y, dz = end[i].z - start[i].z;
+            total += std::sqrt(dx * dx + dy * dy + dz * dz);
+        }
+        printf("[INFO] mean distance moved in %d steps: %.4f of a cell width\n", steps, total / n / CELL_SIZE);
+    }
     int bad = 0;
     for (float rho : copy_to_host(sim.particles.density, n)) if (!std::isfinite(rho)) bad++;
     for (float4 p : copy_to_host(sim.particles.pos, n)) if (!std::isfinite(p.x + p.y + p.z)) bad++;

@@ -30,7 +30,7 @@ PHASES = [("grid_build_ms", "Grid build", "#f2a600"), ("reorder_ms", "Reorder", 
 INK, MUTED, GRID = "#191919", "#666666", "#e4e4e4"
 
 plt.rcParams.update({
-    "font.size": 10, "text.color": INK, "axes.labelcolor": INK, "axes.titleweight": "bold",
+    "font.size": 12, "text.color": INK, "axes.labelcolor": INK, "axes.titleweight": "bold",
     "xtick.color": MUTED, "ytick.color": MUTED, "axes.edgecolor": "#bbbbbb",
     "axes.spines.top": False, "axes.spines.right": False, "axes.grid": True,
     "grid.color": GRID, "grid.linewidth": 0.8, "axes.axisbelow": True, "legend.frameon": False,
@@ -44,7 +44,7 @@ def size_label(n):
 
 def finish(fig, figures, name, caption):
     """Add the caption line (GPU name etc.) and save."""
-    fig.text(0.01, 0.005, caption, fontsize=8, color=MUTED)
+    fig.text(0.01, 0.005, caption, fontsize=10, color=MUTED)
     fig.tight_layout(rect=(0, 0.03, 1, 1))
     fig.savefig(figures / name)
     plt.close(fig)
@@ -60,11 +60,11 @@ def n_axis(ax, sizes):
     ax.set_xlabel("Number of particles N (K = 1,024, M = 1,048,576)")
 
 
-def l2_marker(ax, n_at_l2):
+def l2_marker(ax, n_at_l2, label_side="left"):
     """Dashed line where the particle data read by the force kernel equals the L2 size."""
     ax.axvline(n_at_l2, color=MUTED, linestyle="--", linewidth=1.2)
-    ax.annotate("data = L2 size", (n_at_l2, 1), xycoords=("data", "axes fraction"), xytext=(-4, -12),
-                textcoords="offset points", ha="right", fontsize=8, color=MUTED)
+    ax.annotate("data = L2 size", (n_at_l2, 1), xycoords=("data", "axes fraction"), xytext=(-4 if label_side == "left" else 4, -12),
+                textcoords="offset points", ha="right" if label_side == "left" else "left", fontsize=10, color=MUTED)
 
 
 def load_timings(results):
@@ -91,7 +91,7 @@ def fig1(df, figures, n_at_l2, gpu):
     plot_time_lines(ax, df[df.experiment == "A"], ["unsorted", "sorted"])
     ax.set_ylim(bottom=0)
     l2_marker(ax, n_at_l2)
-    ax.legend(loc="upper center")
+    ax.legend(loc="upper left", bbox_to_anchor=(0.12, 1))
     ax.set_title("Neighbor kernel time per particle", loc="left")
     finish(fig, figures, "fig1_time_per_particle.png", f"{gpu}. Median; band = interquartile range of all timed steps.")
 
@@ -109,7 +109,7 @@ def fig2(df, figures, n_at_l2, gpu):
     ax.plot(s.index, s["median"], color=COLOR["sorted"], marker="o")
     ax.axhline(1, color=MUTED, linewidth=1)
     ax.annotate("no benefit", (1, 1), xycoords=("axes fraction", "data"), xytext=(0, 4),
-                textcoords="offset points", ha="right", fontsize=8, color=MUTED)
+                textcoords="offset points", ha="right", fontsize=10, color=MUTED)
     last = s.index[-1]
     ax.annotate(f"{s['median'][last]:.2f}x", (last, s["median"][last]), xytext=(0, 8),
                 textcoords="offset points", ha="center")
@@ -131,10 +131,10 @@ def grouped_bars(ncu, column, ylabel, title, figures, name, gpu, fmt, scale_by_n
             d = ncu[(ncu.kernel == kernel) & (ncu["mode"] == mode)].set_index("n")[column].reindex(sizes)
             values = d / np.array(sizes) if scale_by_n else d
             bars = ax.bar(np.arange(len(sizes)) + (k - 0.5) * 0.38, values, 0.35, color=COLOR[mode], label=LABEL[mode])
-            ax.bar_label(bars, fmt=fmt, fontsize=8, padding=2, color=INK)
+            ax.bar_label(bars, fmt=fmt, fontsize=10, padding=2, color=INK)
         ax.set_xticks(range(len(sizes)), [size_label(n) for n in sizes])
         ax.set_xlabel("Number of particles N")
-        ax.set_title(kernel_title, fontsize=10, fontweight="normal")
+        ax.set_title(kernel_title, fontsize=12, fontweight="normal")
         ax.grid(axis="x", visible=False)
     axes[0].set_ylabel(ylabel)
     if ymax:
@@ -184,7 +184,7 @@ def fig6(df, figures, gpu):
         ax.axhline(u["median"], color=COLOR["unsorted"], linestyle="--", label="Unsorted (never reordered)")
         ax.set_xticks(x, s.index)
         ax.set_ylim(bottom=0)
-        ax.set_title(f"N = {size_label(n)}", fontsize=10, fontweight="normal")
+        ax.set_title(f"N = {size_label(n)}", fontsize=12, fontweight="normal")
         ax.set_xlabel("Reorder data every K steps")
     axes[0].set_ylabel("Total time for 100 steps (s)")
     axes[0].legend(loc="lower left")
@@ -197,8 +197,9 @@ def fig7(df, figures, n_at_l2, gpu):
     fig, ax = plt.subplots(figsize=(7.5, 4.5))
     plot_time_lines(ax, df[df.experiment.isin(["A", "D"])], ["unsorted_random_threads", "unsorted", "sorted"])
     ax.set_yscale("log")
-    ax.set_ylabel("Density + force time (ns per particle, log scale)")
-    l2_marker(ax, n_at_l2)
+    ax.set_ylabel("Density + force time (ns per particle, log scale)", fontsize=10)
+    ax.set_ylim(top=600)  # room for the legend
+    l2_marker(ax, n_at_l2, label_side="right")
     ax.legend(loc="upper left")
     ax.set_title("Extra: also giving threads particles in random order", loc="left")
     finish(fig, figures, "fig7_thread_order.png", f"{gpu}. Median; band = interquartile range of all timed steps.")
