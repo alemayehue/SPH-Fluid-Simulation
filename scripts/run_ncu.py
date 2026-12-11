@@ -6,6 +6,7 @@ Manage GPU Performance Counters > Allow access to all users.
 
 Usage (from the project folder):
     python scripts/run_ncu.py                 counters for every config
+    python scripts/run_ncu.py --warm          do not clear the caches first; writes ncu_summary_warm.csv
     python scripts/run_ncu.py --full-reports  also save .ncu-rep files for the Nsight Compute GUI
 """
 import argparse
@@ -66,17 +67,19 @@ def parse(stdout):
     return [r for r in rows if r["ID"]]  # the row with no ID only lists the units
 
 
-def profile(ncu, n, name, mode, thread_order):
+def profile(ncu, n, name, mode, thread_order, warm):
     skip = WARMUP_STEPS * KERNELS_PER_STEP
     command = [ncu, "--kernel-name", f"regex:{KERNELS}",
                "--launch-skip", str(skip), "--launch-count", str(KERNELS_PER_STEP),
                "--metrics", ",".join(METRICS.values()),
+               # By default ncu empties the caches before each measurement.
+               "--cache-control", "none" if warm else "all",
                "--csv", "--page", "raw", "--print-units", "base",
                str(BENCH), "--n", str(n), "--mode", mode, "--thread-order", thread_order,
                "--steps", "5", "--warmup", str(WARMUP_STEPS)]
-    log(f"{datetime.now():%H:%M:%S} ncu N={n} {name}")
+    log(f"{datetime.now():%H:%M:%S} ncu N={n} {name}{' (warm cache)' if warm else ''}")
     result = subprocess.run(command, capture_output=True, text=True)
-    (RESULTS / f"ncu_{name}_{n}.csv").write_text(result.stdout, encoding="utf-8")
+    (RESULTS / f"ncu_{name}_{n}{'_warm' if warm else ''}.csv").write_text(result.stdout, encoding="utf-8")
     if "ERR_NVGPUCTRPERM" in result.stdout + result.stderr:
         log("ERROR: no permission to read GPU performance counters (see the top of run_ncu.py)")
         sys.exit(1)
@@ -108,6 +111,7 @@ def save_full_reports(ncu):
 
 def main():
     parser = argparse.ArgumentParser()
+    parser.add_argument("--warm", action="store_true")
     parser.add_argument("--full-reports", action="store_true")
     args = parser.parse_args()
     ncu = find_ncu()
@@ -117,12 +121,13 @@ def main():
     rows = []
     for n in SIZES:
         for name, mode, thread_order in MODES:
-            rows += profile(ncu, n, name, mode, thread_order)
-    with open(RESULTS / "ncu_summary.csv", "w", newline="", encoding="utf-8") as f:
+            rows += profile(ncu, n, name, mode, thread_order, args.warm)
+    summary = "ncu_summary_warm.csv" if args.warm else "ncu_summary.csv"
+    with open(RESULTS / summary, "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=["n", "mode", "kernel", *METRICS])
         writer.writeheader()
         writer.writerows(rows)
-    log(f"wrote ncu_summary.csv ({len(rows)} rows)")
+    log(f"wrote {summary} ({len(rows)} rows)")
     if args.full_reports:
         save_full_reports(ncu)
     log(f"=== ncu run finished {datetime.now().isoformat(timespec='seconds')}")

@@ -91,7 +91,7 @@ def fig1(df, figures, n_at_l2, gpu):
     plot_time_lines(ax, df[df.experiment == "A"], ["unsorted", "sorted"])
     ax.set_ylim(bottom=0)
     l2_marker(ax, n_at_l2)
-    ax.legend(loc="upper left")
+    ax.legend(loc="upper center")
     ax.set_title("Neighbor kernel time per particle", loc="left")
     finish(fig, figures, "fig1_time_per_particle.png", f"{gpu}. Median; band = interquartile range of all timed steps.")
 

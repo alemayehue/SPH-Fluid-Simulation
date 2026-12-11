@@ -1,0 +1,144 @@
+=== timing run started 2026-12-10T19:42:44
+GPU clocks were NOT locked. State before start (load, SM clock, mem clock, P-state, temp): 0 %, 487 MHz, 810 MHz, P5, 35
+[1/111] 19:42:44 sph_bench --n 16384 --mode unsorted --thread-order cell --sort-every 1 --steps 20 --warmup 50 --experiment A --run-id 0
+[2/111] 19:42:44 sph_bench --n 16384 --mode sorted --thread-order cell --sort-every 1 --steps 20 --warmup 50 --experiment A --run-id 0
+[3/111] 19:42:44 sph_bench --n 16384 --mode unsorted --thread-order particle --sort-every 1 --steps 20 --warmup 50 --experiment D --run-id 0
+[4/111] 19:42:45 sph_bench --n 32768 --mode unsorted --thread-order cell --sort-every 1 --steps 20 --warmup 50 --experiment A --run-id 0
+[5/111] 19:42:45 sph_bench --n 32768 --mode sorted --thread-order cell --sort-every 1 --steps 20 --warmup 50 --experiment A --run-id 0
+[6/111] 19:42:45 sph_bench --n 32768 --mode unsorted --thread-order particle --sort-every 1 --steps 20 --warmup 50 --experiment D --run-id 0
+[7/111] 19:42:45 sph_bench --n 65536 --mode unsorted --thread-order cell --sort-every 1 --steps 20 --warmup 50 --experiment A --run-id 0
+[8/111] 19:42:45 sph_bench --n 65536 --mode sorted --thread-order cell --sort-every 1 --steps 20 --warmup 50 --experiment A --run-id 0
+[9/111] 19:42:45 sph_bench --n 65536 --mode unsorted --thread-order particle --sort-every 1 --steps 20 --warmup 50 --experiment D --run-id 0
+[10/111] 19:42:46 sph_bench --n 131072 --mode unsorted --thread-order cell --sort-every 1 --steps 20 --warmup 50 --experiment A --run-id 0
+[11/111] 19:42:46 sph_bench --n 131072 --mode sorted --thread-order cell --sort-every 1 --steps 20 --warmup 50 --experiment A --run-id 0
+[12/111] 19:42:46 sph_bench --n 131072 --mode unsorted --thread-order particle --sort-every 1 --steps 20 --warmup 50 --experiment D --run-id 0
+[13/111] 19:42:47 sph_bench --n 262144 --mode unsorted --thread-order cell --sort-every 1 --steps 20 --warmup 50 --experiment A --run-id 0
+[14/111] 19:42:47 sph_bench --n 262144 --mode sorted --thread-order cell --sort-every 1 --steps 20 --warmup 50 --experiment A --run-id 0
+[15/111] 19:42:47 sph_bench --n 262144 --mode unsorted --thread-order particle --sort-every 1 --steps 20 --warmup 50 --experiment D --run-id 0
+[16/111] 19:42:48 sph_bench --n 524288 --mode unsorted --thread-order cell --sort-every 1 --steps 20 --warmup 50 --experiment A --run-id 0
+[17/111] 19:42:48 sph_bench --n 524288 --mode sorted --thread-order cell --sort-every 1 --steps 20 --warmup 50 --experiment A --run-id 0
+[18/111] 19:42:49 sph_bench --n 524288 --mode unsorted --thread-order particle --sort-every 1 --steps 20 --warmup 50 --experiment D --run-id 0
+[19/111] 19:42:50 sph_bench --n 1048576 --mode unsorted --thread-order cell --sort-every 1 --steps 20 --warmup 50 --experiment A --run-id 0
+[20/111] 19:42:51 sph_bench --n 1048576 --mode sorted --thread-order cell --sort-every 1 --steps 20 --warmup 50 --experiment A --run-id 0
+[21/111] 19:42:51 sph_bench --n 1048576 --mode unsorted --thread-order particle --sort-every 1 --steps 20 --warmup 50 --experiment D --run-id 0
+[22/111] 19:42:57 sph_bench --n 2097152 --mode unsorted --thread-order cell --sort-every 1 --steps 20 --warmup 50 --experiment A --run-id 0
+[23/111] 19:42:58 sph_bench --n 2097152 --mode sorted --thread-order cell --sort-every 1 --steps 20 --warmup 50 --experiment A --run-id 0
+[24/111] 19:42:59 sph_bench --n 2097152 --mode unsorted --thread-order particle --sort-every 1 --steps 20 --warmup 50 --experiment D --run-id 0
+[25/111] 19:43:22 sph_bench --n 4194304 --mode unsorted --thread-order cell --sort-every 1 --steps 20 --warmup 50 --experiment A --run-id 0
+[26/111] 19:43:25 sph_bench --n 4194304 --mode sorted --thread-order cell --sort-every 1 --steps 20 --warmup 50 --experiment A --run-id 0
+[27/111] 19:43:26 sph_bench --n 4194304 --mode unsorted --thread-order particle --sort-every 1 --steps 20 --warmup 50 --experiment D --run-id 0
+[28/111] 19:44:24 sph_bench --n 1048576 --mode sorted --thread-order cell --sort-every 1 --steps 100 --warmup 50 --experiment B --run-id 0
+[29/111] 19:44:25 sph_bench --n 1048576 --mode sorted --thread-order cell --sort-every 5 --steps 100 --warmup 50 --experiment B --run-id 0
+[30/111] 19:44:25 sph_bench --n 1048576 --mode sorted --thread-order cell --sort-every 10 --steps 100 --warmup 50 --experiment B --run-id 0
+[31/111] 19:44:26 sph_bench --n 1048576 --mode sorted --thread-order cell --sort-every 25 --steps 100 --warmup 50 --experiment B --run-id 0
+[32/111] 19:44:27 sph_bench --n 1048576 --mode unsorted --thread-order cell --sort-every 1 --steps 100 --warmup 50 --experiment B --run-id 0
+[33/111] 19:44:29 sph_bench --n 4194304 --mode sorted --thread-order cell --sort-every 1 --steps 100 --warmup 50 --experiment B --run-id 0
+[34/111] 19:44:32 sph_bench --n 4194304 --mode sorted --thread-order cell --sort-every 5 --steps 100 --warmup 50 --experiment B --run-id 0
+[35/111] 19:44:35 sph_bench --n 4194304 --mode sorted --thread-order cell --sort-every 10 --steps 100 --warmup 50 --experiment B --run-id 0
+[36/111] 19:44:39 sph_bench --n 4194304 --mode sorted --thread-order cell --sort-every 25 --steps 100 --warmup 50 --experiment B --run-id 0
+[37/111] 19:44:42 sph_bench --n 4194304 --mode unsorted --thread-order cell --sort-every 1 --steps 100 --warmup 50 --experiment B --run-id 0
+[38/111] 19:44:47 sph_bench --n 16384 --mode unsorted --thread-order cell --sort-every 1 --steps 20 --warmup 50 --experiment A --run-id 1
+[39/111] 19:44:48 sph_bench --n 16384 --mode sorted --thread-order cell --sort-every 1 --steps 20 --warmup 50 --experiment A --run-id 1
+[40/111] 19:44:48 sph_bench --n 16384 --mode unsorted --thread-order particle --sort-every 1 --steps 20 --warmup 50 --experiment D --run-id 1
+[41/111] 19:44:48 sph_bench --n 32768 --mode unsorted --thread-order cell --sort-every 1 --steps 20 --warmup 50 --experiment A --run-id 1
+[42/111] 19:44:48 sph_bench --n 32768 --mode sorted --thread-order cell --sort-every 1 --steps 20 --warmup 50 --experiment A --run-id 1
+[43/111] 19:44:48 sph_bench --n 32768 --mode unsorted --thread-order particle --sort-every 1 --steps 20 --warmup 50 --experiment D --run-id 1
+[44/111] 19:44:48 sph_bench --n 65536 --mode unsorted --thread-order cell --sort-every 1 --steps 20 --warmup 50 --experiment A --run-id 1
+[45/111] 19:44:49 sph_bench --n 65536 --mode sorted --thread-order cell --sort-every 1 --steps 20 --warmup 50 --experiment A --run-id 1
+[46/111] 19:44:49 sph_bench --n 65536 --mode unsorted --thread-order particle --sort-every 1 --steps 20 --warmup 50 --experiment D --run-id 1
+[47/111] 19:44:49 sph_bench --n 131072 --mode unsorted --thread-order cell --sort-every 1 --steps 20 --warmup 50 --experiment A --run-id 1
+[48/111] 19:44:49 sph_bench --n 131072 --mode sorted --thread-order cell --sort-every 1 --steps 20 --warmup 50 --experiment A --run-id 1
+[49/111] 19:44:49 sph_bench --n 131072 --mode unsorted --thread-order particle --sort-every 1 --steps 20 --warmup 50 --experiment D --run-id 1
+[50/111] 19:44:50 sph_bench --n 262144 --mode unsorted --thread-order cell --sort-every 1 --steps 20 --warmup 50 --experiment A --run-id 1
+[51/111] 19:44:50 sph_bench --n 262144 --mode sorted --thread-order cell --sort-every 1 --steps 20 --warmup 50 --experiment A --run-id 1
+[52/111] 19:44:50 sph_bench --n 262144 --mode unsorted --thread-order particle --sort-every 1 --steps 20 --warmup 50 --experiment D --run-id 1
+[53/111] 19:44:51 sph_bench --n 524288 --mode unsorted --thread-order cell --sort-every 1 --steps 20 --warmup 50 --experiment A --run-id 1
+[54/111] 19:44:52 sph_bench --n 524288 --mode sorted --thread-order cell --sort-every 1 --steps 20 --warmup 50 --experiment A --run-id 1
+[55/111] 19:44:52 sph_bench --n 524288 --mode unsorted --thread-order particle --sort-every 1 --steps 20 --warmup 50 --experiment D --run-id 1
+[56/111] 19:44:54 sph_bench --n 1048576 --mode unsorted --thread-order cell --sort-every 1 --steps 20 --warmup 50 --experiment A --run-id 1
+[57/111] 19:44:54 sph_bench --n 1048576 --mode sorted --thread-order cell --sort-every 1 --steps 20 --warmup 50 --experiment A --run-id 1
+[58/111] 19:44:55 sph_bench --n 1048576 --mode unsorted --thread-order particle --sort-every 1 --steps 20 --warmup 50 --experiment D --run-id 1
+[59/111] 19:45:00 sph_bench --n 2097152 --mode unsorted --thread-order cell --sort-every 1 --steps 20 --warmup 50 --experiment A --run-id 1
+[60/111] 19:45:02 sph_bench --n 2097152 --mode sorted --thread-order cell --sort-every 1 --steps 20 --warmup 50 --experiment A --run-id 1
+[61/111] 19:45:03 sph_bench --n 2097152 --mode unsorted --thread-order particle --sort-every 1 --steps 20 --warmup 50 --experiment D --run-id 1
+[62/111] 19:45:26 sph_bench --n 4194304 --mode unsorted --thread-order cell --sort-every 1 --steps 20 --warmup 50 --experiment A --run-id 1
+[63/111] 19:45:28 sph_bench --n 4194304 --mode sorted --thread-order cell --sort-every 1 --steps 20 --warmup 50 --experiment A --run-id 1
+[64/111] 19:45:30 sph_bench --n 4194304 --mode unsorted --thread-order particle --sort-every 1 --steps 20 --warmup 50 --experiment D --run-id 1
+[65/111] 19:46:27 sph_bench --n 1048576 --mode sorted --thread-order cell --sort-every 1 --steps 100 --warmup 50 --experiment B --run-id 1
+[66/111] 19:46:28 sph_bench --n 1048576 --mode sorted --thread-order cell --sort-every 5 --steps 100 --warmup 50 --experiment B --run-id 1
+[67/111] 19:46:29 sph_bench --n 1048576 --mode sorted --thread-order cell --sort-every 10 --steps 100 --warmup 50 --experiment B --run-id 1
+[68/111] 19:46:30 sph_bench --n 1048576 --mode sorted --thread-order cell --sort-every 25 --steps 100 --warmup 50 --experiment B --run-id 1
+[69/111] 19:46:31 sph_bench --n 1048576 --mode unsorted --thread-order cell --sort-every 1 --steps 100 --warmup 50 --experiment B --run-id 1
+[70/111] 19:46:32 sph_bench --n 4194304 --mode sorted --thread-order cell --sort-every 1 --steps 100 --warmup 50 --experiment B --run-id 1
+[71/111] 19:46:35 sph_bench --n 4194304 --mode sorted --thread-order cell --sort-every 5 --steps 100 --warmup 50 --experiment B --run-id 1
+[72/111] 19:46:39 sph_bench --n 4194304 --mode sorted --thread-order cell --sort-every 10 --steps 100 --warmup 50 --experiment B --run-id 1
+[73/111] 19:46:42 sph_bench --n 4194304 --mode sorted --thread-order cell --sort-every 25 --steps 100 --warmup 50 --experiment B --run-id 1
+[74/111] 19:46:45 sph_bench --n 4194304 --mode unsorted --thread-order cell --sort-every 1 --steps 100 --warmup 50 --experiment B --run-id 1
+[75/111] 19:46:51 sph_bench --n 16384 --mode unsorted --thread-order cell --sort-every 1 --steps 20 --warmup 50 --experiment A --run-id 2
+[76/111] 19:46:51 sph_bench --n 16384 --mode sorted --thread-order cell --sort-every 1 --steps 20 --warmup 50 --experiment A --run-id 2
+[77/111] 19:46:51 sph_bench --n 16384 --mode unsorted --thread-order particle --sort-every 1 --steps 20 --warmup 50 --experiment D --run-id 2
+[78/111] 19:46:51 sph_bench --n 32768 --mode unsorted --thread-order cell --sort-every 1 --steps 20 --warmup 50 --experiment A --run-id 2
+[79/111] 19:46:51 sph_bench --n 32768 --mode sorted --thread-order cell --sort-every 1 --steps 20 --warmup 50 --experiment A --run-id 2
+[80/111] 19:46:52 sph_bench --n 32768 --mode unsorted --thread-order particle --sort-every 1 --steps 20 --warmup 50 --experiment D --run-id 2
+[81/111] 19:46:52 sph_bench --n 65536 --mode unsorted --thread-order cell --sort-every 1 --steps 20 --warmup 50 --experiment A --run-id 2
+[82/111] 19:46:52 sph_bench --n 65536 --mode sorted --thread-order cell --sort-every 1 --steps 20 --warmup 50 --experiment A --run-id 2
+[83/111] 19:46:52 sph_bench --n 65536 --mode unsorted --thread-order particle --sort-every 1 --steps 20 --warmup 50 --experiment D --run-id 2
+[84/111] 19:46:52 sph_bench --n 131072 --mode unsorted --thread-order cell --sort-every 1 --steps 20 --warmup 50 --experiment A --run-id 2
+[85/111] 19:46:53 sph_bench --n 131072 --mode sorted --thread-order cell --sort-every 1 --steps 20 --warmup 50 --experiment A --run-id 2
+[86/111] 19:46:53 sph_bench --n 131072 --mode unsorted --thread-order particle --sort-every 1 --steps 20 --warmup 50 --experiment D --run-id 2
+[87/111] 19:46:53 sph_bench --n 262144 --mode unsorted --thread-order cell --sort-every 1 --steps 20 --warmup 50 --experiment A --run-id 2
+[88/111] 19:46:54 sph_bench --n 262144 --mode sorted --thread-order cell --sort-every 1 --steps 20 --warmup 50 --experiment A --run-id 2
+[89/111] 19:46:54 sph_bench --n 262144 --mode unsorted --thread-order particle --sort-every 1 --steps 20 --warmup 50 --experiment D --run-id 2
+[90/111] 19:46:55 sph_bench --n 524288 --mode unsorted --thread-order cell --sort-every 1 --steps 20 --warmup 50 --experiment A --run-id 2
+[91/111] 19:46:55 sph_bench --n 524288 --mode sorted --thread-order cell --sort-every 1 --steps 20 --warmup 50 --experiment A --run-id 2
+[92/111] 19:46:55 sph_bench --n 524288 --mode unsorted --thread-order particle --sort-every 1 --steps 20 --warmup 50 --experiment D --run-id 2
+[93/111] 19:46:57 sph_bench --n 1048576 --mode unsorted --thread-order cell --sort-every 1 --steps 20 --warmup 50 --experiment A --run-id 2
+[94/111] 19:46:58 sph_bench --n 1048576 --mode sorted --thread-order cell --sort-every 1 --steps 20 --warmup 50 --experiment A --run-id 2
+[95/111] 19:46:58 sph_bench --n 1048576 --mode unsorted --thread-order particle --sort-every 1 --steps 20 --warmup 50 --experiment D --run-id 2
+[96/111] 19:47:04 sph_bench --n 2097152 --mode unsorted --thread-order cell --sort-every 1 --steps 20 --warmup 50 --experiment A --run-id 2
+[97/111] 19:47:05 sph_bench --n 2097152 --mode sorted --thread-order cell --sort-every 1 --steps 20 --warmup 50 --experiment A --run-id 2
+[98/111] 19:47:06 sph_bench --n 2097152 --mode unsorted --thread-order particle --sort-every 1 --steps 20 --warmup 50 --experiment D --run-id 2
+[99/111] 19:47:29 sph_bench --n 4194304 --mode unsorted --thread-order cell --sort-every 1 --steps 20 --warmup 50 --experiment A --run-id 2
+[100/111] 19:47:32 sph_bench --n 4194304 --mode sorted --thread-order cell --sort-every 1 --steps 20 --warmup 50 --experiment A --run-id 2
+[101/111] 19:47:33 sph_bench --n 4194304 --mode unsorted --thread-order particle --sort-every 1 --steps 20 --warmup 50 --experiment D --run-id 2
+[102/111] 19:48:30 sph_bench --n 1048576 --mode sorted --thread-order cell --sort-every 1 --steps 100 --warmup 50 --experiment B --run-id 2
+[103/111] 19:48:31 sph_bench --n 1048576 --mode sorted --thread-order cell --sort-every 5 --steps 100 --warmup 50 --experiment B --run-id 2
+[104/111] 19:48:32 sph_bench --n 1048576 --mode sorted --thread-order cell --sort-every 10 --steps 100 --warmup 50 --experiment B --run-id 2
+[105/111] 19:48:33 sph_bench --n 1048576 --mode sorted --thread-order cell --sort-every 25 --steps 100 --warmup 50 --experiment B --run-id 2
+[106/111] 19:48:34 sph_bench --n 1048576 --mode unsorted --thread-order cell --sort-every 1 --steps 100 --warmup 50 --experiment B --run-id 2
+[107/111] 19:48:35 sph_bench --n 4194304 --mode sorted --thread-order cell --sort-every 1 --steps 100 --warmup 50 --experiment B --run-id 2
+[108/111] 19:48:39 sph_bench --n 4194304 --mode sorted --thread-order cell --sort-every 5 --steps 100 --warmup 50 --experiment B --run-id 2
+[109/111] 19:48:42 sph_bench --n 4194304 --mode sorted --thread-order cell --sort-every 10 --steps 100 --warmup 50 --experiment B --run-id 2
+[110/111] 19:48:45 sph_bench --n 4194304 --mode sorted --thread-order cell --sort-every 25 --steps 100 --warmup 50 --experiment B --run-id 2
+[111/111] 19:48:49 sph_bench --n 4194304 --mode unsorted --thread-order cell --sort-every 1 --steps 100 --warmup 50 --experiment B --run-id 2
+PASS: 4620 rows, expected 4620; 0 errors
+State after: 97 %, 2812 MHz, 13801 MHz, P1, 62
+=== timing run finished 2026-12-10T19:48:54
+=== ncu run started 2026-12-10T19:48:54
+Metric substitution: dram__bytes_read/write.sum do not exist on GB206; using dram__bytes_op_read.sum and dram__bytes_op_write.sum.
+19:48:54 ncu N=65536 unsorted
+19:48:56 ncu N=65536 sorted
+19:48:57 ncu N=65536 unsorted_random_threads
+19:48:58 ncu N=524288 unsorted
+19:49:00 ncu N=524288 sorted
+19:49:01 ncu N=524288 unsorted_random_threads
+19:49:03 ncu N=4194304 unsorted
+19:49:05 ncu N=4194304 sorted
+19:49:07 ncu N=4194304 unsorted_random_threads
+wrote ncu_summary.csv (18 rows)
+full report: forces_unsorted_large.ncu-rep
+full report: forces_sorted_large.ncu-rep
+=== ncu run finished 2026-12-10T19:49:49
+=== ncu run started 2026-12-10T19:50:38
+Metric substitution: dram__bytes_read/write.sum do not exist on GB206; using dram__bytes_op_read.sum and dram__bytes_op_write.sum.
+19:50:38 ncu N=65536 unsorted (warm cache)
+19:50:39 ncu N=65536 sorted (warm cache)
+19:50:40 ncu N=65536 unsorted_random_threads (warm cache)
+19:50:42 ncu N=524288 unsorted (warm cache)
+19:50:43 ncu N=524288 sorted (warm cache)
+19:50:45 ncu N=524288 unsorted_random_threads (warm cache)
+19:50:46 ncu N=4194304 unsorted (warm cache)
+19:50:48 ncu N=4194304 sorted (warm cache)
+19:50:50 ncu N=4194304 unsorted_random_threads (warm cache)
+wrote ncu_summary_warm.csv (18 rows)
+=== ncu run finished 2026-12-10T19:51:06
