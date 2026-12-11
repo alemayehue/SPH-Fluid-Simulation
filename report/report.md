@@ -83,7 +83,7 @@ All checks passed. The GPU densities matched a simple all-pairs CPU calculation 
 
 ![Figure 3a](../figures/fig3b_l1_hit_rate.png)
 
-**Figure 3a.** L1 hit rate. This is the clearest difference. In the force kernel, sorting raises it from 33–37% to 81–85% at all three sizes. As a result, sorted mode asks L2 for 5.2 to 6.5 times less data.
+**Figure 3a.** L1 hit rate. This is the clearest difference. In the force kernel, sorting raises it from 33–37% to 81–85% at all three sizes. As a result, sorted mode asks L2 for 5.3 to 6.5 times less data in the force kernel (5.2 to 5.4 times in the density kernel).
 
 ![Figure 3b](../figures/fig3_l2_hit_rate.png)
 
