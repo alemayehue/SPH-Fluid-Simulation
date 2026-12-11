@@ -1,0 +1,16 @@
+device_name: NVIDIA GeForce RTX 5060
+compute_capability: 12.0
+sm_count: 30
+l2_cache_bytes: 25165824
+persisting_l2_max_bytes: 15728640
+global_memory_bytes: 8546484224
+memory_bus_width_bits: 128
+memory_clock_khz: 14001000
+gpu_clock_khz: 2497000
+cuda_driver_version: 13.3
+cuda_runtime_version: 12.9
+windows: Microsoft Windows 11 Home 10.0.26300
+nvidia_driver: 610.88
+nvcc: Cuda compilation tools, release 12.9, V12.9.86
+cpu: AMD Ryzen 5 5600X 6-Core Processor             
+recorded: 2026-12-10T16:19:29
