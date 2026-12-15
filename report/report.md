@@ -148,6 +148,10 @@ Storing particles in spatial order made the main kernels 1.5 to 2.0 times faster
 
 Future work could try Morton (Z-order) sorting, array-of-structures layouts, a fluid with more motion, and other GPUs.
 
+## AI usage disclosure
+
+To disclose AI usage, I did use AI tools in this project. An AI coding agent wrote the CUDA simulation code and plotting scripts, working from a project plan and design that I chose. The research question, hypotheses, the sorted vs. unsorted comparison, parameters, and measurements were mine, verified by Claude as it helped me plan the project, review my results, and draft and edit this report, the presentation slides, and the speaker notes. I ran every experiment on my own hardware, every number in this report comes from those runs, and I reviewed the results and their interpretation myself.
+
 ## References
 
 1. M. Müller, D. Charypar, and M. Gross. "Particle-Based Fluid Simulation for Interactive Applications." *ACM SIGGRAPH/Eurographics Symposium on Computer Animation*, 2003, pp. 154–159.
